@@ -88,7 +88,7 @@ export const translations: Record<string, Translations> = {
     browse: 'browse',
     processing: 'Processing...',
     fileError: 'Please select a .dat file',
-    demoHint: 'No save file at hand? Try a sample:',
+    demoHint: 'A sample of my saves: ',
     demoFull: 'Sea of Sorrow 107%',
     demoEarly: 'Speedrun file',
     demoError: 'Could not load the sample save',
