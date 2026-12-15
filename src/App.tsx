@@ -340,22 +340,36 @@ function App(): ReactElement {
   const triggerBrowse = useCallback(() => { fileInputRef.current?.click() }, [])
 
   function getMissingItems() {
-    const links = [];
-    links.push(...tools.filter(t => !t.isUnlocked && t.link).map(t => t.link));
-    links.push(...NAIL_UPGRADES.filter(n => !nail[n.key] && n.link).map(n => n.link));
-    links.push(...TOOL_POUCH_UPGRADES.filter(tp => !toolPouch[tp.key] && tp.link).map(tp => tp.link));
-    links.push(...CRAFTING_KIT_UPGRADES.filter(ck => !craftingKit[ck.key] && ck.link).map(ck => ck.link));
-    links.push(...maskShards.filter(m => !m.ok && m.link).map(m => m.link));
-    links.push(...spoolFrags.filter(s => !s.ok && s.link).map(s => s.link));
-    links.push(...silkHearts.filter(h => !h.ok && h.link).map(h => h.link));
-    links.push(...miscItems.filter(m => !m.ok && m.link).map(m => m.link));
-    links.push(...crests.filter(c => !c.ok && c.link).map(c => c.link));
-    links.push(...skills.filter(s => !s.ok && s.link).map(s => s.link));
-    links.push(...abilities.filter(a => !a.ok && a.link).map(a => a.link));
-    links.push(...memoryLockets.filter(l => !l.ok && l.link).map(l => l.link));
+    const links: string[] = [];
+    const inAct = (act?: number) => actFilter === 0 || act === actFilter;
+    const addItemRows = (items: ItemRow[]) => {
+      links.push(...items.filter(i => !i.ok && i.link && inAct(i.act)).map(i => i.link as string));
+    };
+
+    links.push(...tools.filter(t => {
+      if (t.isUnlocked || !t.link) return false;
+      if (actFilter === 0) return true;
+      const meta = TOOL_ITEMS.find(tm => tm.display === t.name);
+      return meta?.whichAct === actFilter;
+    }).map(t => t.link));
+    const nailOk: Record<string, boolean> = { u1: nail.u1, u2: nail.u2, u3: nail.u3, u4: nail.u4 };
+    links.push(...NAIL_UPGRADES.filter(n => !nailOk[n.key] && n.link && inAct(n.whichAct)).map(n => n.link));
+    const toolPouchOk: Record<string, boolean> = { u1: toolPouch.u1, u2: toolPouch.u2, u3: toolPouch.u3, u4: toolPouch.u4 };
+    links.push(...TOOL_POUCH_UPGRADES.filter(tp => !toolPouchOk[tp.key] && tp.link && inAct(tp.whichAct)).map(tp => tp.link));
+    const craftingKitOk: Record<string, boolean> = { u1: craftingKit.u1, u2: craftingKit.u2, u3: craftingKit.u3, u4: craftingKit.u4 };
+    links.push(...CRAFTING_KIT_UPGRADES.filter(ck => !craftingKitOk[ck.key] && ck.link && inAct(ck.whichAct)).map(ck => ck.link));
+    addItemRows(maskShards);
+    addItemRows(spoolFrags);
+    addItemRows(silkHearts);
+    addItemRows(miscItems);
+    addItemRows(crests);
+    addItemRows(skills);
+    addItemRows(abilities);
+    addItemRows(memoryLockets);
 
     const locationIds = links
       .map(url => (url ? url.match(/locationIds=(\d+)/)?.[1] : undefined))
+      .filter((id): id is string => Boolean(id))
       .join(',');
 
     const combinedUrl = `https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=${locationIds}`;
@@ -916,10 +930,28 @@ function App(): ReactElement {
                       </div>
                     ))}
                     <div className="placeholder-card clickable">
-                        <div className="ph-title">
-                          {'All Missing Items'}
-                        </div>
-                      <a className="btn small" href={getMissingItems()}> Open map </a>
+                      {(() => {
+                        const missingUrl = getMissingItems()
+                        const missingCount = (missingUrl.split('locationIds=')[1] ?? '').split(',').filter(Boolean).length
+                        const actName = actFilter === 0 ? null : actFilter === 1 ? t('act1') : actFilter === 2 ? t('act2') : actFilter === 3 ? t('act3') : t('dlcTab')
+                        return (
+                          <>
+                            <div className="ph-title">
+                              {t('missingItems')} ({missingCount})
+                              {actName && (
+                                <div style={{ fontSize: '11px', color: '#64748b', fontWeight: 'normal', marginTop: '2px' }}>
+                                  {actName}
+                                </div>
+                              )}
+                            </div>
+                            {missingCount > 0 ? (
+                              <a className="btn small" href={missingUrl} target="_blank" rel="noopener noreferrer">{t('openMap')}</a>
+                            ) : (
+                              <span className="btn small" style={{ opacity: 0.5, pointerEvents: 'none' }}>{t('nothingMissing')}</span>
+                            )}
+                          </>
+                        )
+                      })()}
                     </div>
                   </div>
                   <div className="hunters-journal-card" onClick={() => { setSelectedCategory('memoryLockets'); setHideFound(true); }} style={{ marginTop: '16px', padding: '16px', background: 'linear-gradient(135deg, #151a26 0%, #0a0f14 100%)', borderRadius: '12px', border: '2px solid #252f3c', cursor: 'pointer', transition: 'all 0.2s ease' }}>

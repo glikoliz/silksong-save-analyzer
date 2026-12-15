@@ -47,6 +47,8 @@ export interface Translations {
   showAll: string
   showOnlyMissing: string
   openMap: string
+  missingItems: string
+  nothingMissing: string
   obtained: string
   notObtained: string
 
@@ -121,6 +123,8 @@ export const translations: Record<string, Translations> = {
     showAll: 'Show all',
     showOnlyMissing: 'Show only missing',
     openMap: 'Open map',
+    missingItems: 'Missing items',
+    nothingMissing: 'Nothing missing',
     obtained: 'obtained',
     notObtained: 'not obtained',
 
@@ -194,6 +198,8 @@ export const translations: Record<string, Translations> = {
     showAll: 'Показать все',
     showOnlyMissing: 'Показать только отсутствующие',
     openMap: 'Открыть карту',
+    missingItems: 'Пропущенные предметы',
+    nothingMissing: 'Всё найдено',
     obtained: 'получено',
     notObtained: 'не получено',
 
