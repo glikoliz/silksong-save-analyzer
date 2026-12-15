@@ -1,6 +1,6 @@
 # Silksong Save Analyzer
 
-A web application for analyzing Hollow Knight: Silksong save files and tracking game progress.
+A web application for analyzing Hollow Knight: Silksong save files and tracking game progress, including the **Sea of Sorrow** DLC (107% completion).
 
 ## Features
 

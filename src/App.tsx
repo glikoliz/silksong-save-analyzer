@@ -5,7 +5,7 @@ import EnemyCard from './components/EnemyCard'
 import { decode } from './crypto'
 import { TOOL_ITEMS, NAIL_UPGRADES, MASKS, type MaskEntry, SPOOL_FRAGMENTS, SILK_HEARTS, MISC_ITEMS, CRESTS, SKILLS, TOOL_POUCH_UPGRADES, CRAFTING_KIT_UPGRADES, ABILITIES, type NailUpgrade, MEMORY_LOCKETS, type MemoryLocketEntry } from './constants'
 import { useTranslation } from './i18n/useTranslation'
-import { HUNTER_JOURNAL_TARGETS, HUNTER_NAME_MAP, HUNTER_MAP_LINKS } from './hunter'
+import { HUNTER_JOURNAL_TARGETS, HUNTER_NAME_MAP, HUNTER_MAP_LINKS, DLC_HUNTER_JOURNAL_KEYS } from './hunter'
 import { getHunterOrder } from './hunterOrder'
 import { makeGameTr, type GameCategory } from './i18n/gameTranslations'
 
@@ -14,7 +14,7 @@ type ToolItem = { name: string; isUnlocked: boolean; link: string }
 type ItemRow = { key?: string; name: string; ok: boolean; link?: string; act?: number }
 
 type FourFlags = { u1: boolean; u2: boolean; u3: boolean; u4: boolean }
-type HunterEntry = { name: string; kills: number; target: number; optional?: boolean }
+type HunterEntry = { name: string; kills: number; target: number; optional?: boolean; act?: number }
 
 function safeArray(v: any): any[] { return Array.isArray(v) ? v : [] }
 
@@ -137,7 +137,7 @@ function App(): ReactElement {
   const [abilities, setAbilities] = useState<ItemRow[]>([])
   const [memoryLockets, setMemoryLockets] = useState<ItemRow[]>([])
   const [hunterEntries, setHunterEntries] = useState<HunterEntry[]>([])
-  const [actFilter, setActFilter] = useState<0 | 1 | 2 | 3>(0)
+  const [actFilter, setActFilter] = useState<0 | 1 | 2 | 3 | 4>(0)
   const [hideFound, setHideFound] = useState<boolean>(false)
   const [showTooltip, setShowTooltip] = useState<boolean>(false)
   const [fileError, setFileError] = useState<string | null>(null)
@@ -245,12 +245,12 @@ function App(): ReactElement {
         const isUnlocked = Boolean(te?.Data?.IsUnlocked ?? te?.data?.isUnlocked)
         if (name) crestMap.set(String(name), isUnlocked)
       }
-      const crestsData = CRESTS.map(c => ({ name: c.display, ok: crestMap.get(c.internalId) === true, link: c.link, act: c.whichAct }))
+      const crestsData = CRESTS.map(c => ({ name: c.display, ok: crestMap.get(c.internalId) === true || (c.flag ? Boolean(pd?.[c.flag]) === true : false), link: c.link, act: c.whichAct }))
       setCrests(crestsData)
       const abilitiesData = ABILITIES.map(a => ({ name: a.display, ok: Boolean((pd as any)?.[a.flag]) === true, link: a.link, act: a.whichAct }))
       setAbilities(abilitiesData)
 
-      const memoryLocketBools = buildSceneBoolSet(parsed, (_sceneName, id) => typeof id === 'string' && (id.startsWith('Collectable Item Pickup') || id === 'Sack Corpse Pickup'))
+      const memoryLocketBools = buildSceneBoolSet(parsed, (_sceneName, id) => typeof id === 'string' && (id.startsWith('Collectable Item Pickup') || id === 'Sack Corpse Pickup' || id === 'BayFortMemoryLocket'))
       const memoryLocketQuests = getCompletedQuestsSet(pd)
       const lockets = MEMORY_LOCKETS.map((locket: MemoryLocketEntry) => {
         if (locket.type === 'sceneBool') {
@@ -279,7 +279,8 @@ function App(): ReactElement {
         const kills = enemyMap.get(name) ?? 0
         const target = HUNTER_JOURNAL_TARGETS[name]
         const optional = optionalEnemies.has(name)
-        return { name, kills, target, optional } as HunterEntry
+        const act = DLC_HUNTER_JOURNAL_KEYS.has(name) ? 4 : undefined
+        return { name, kills, target, optional, act } as HunterEntry
       })
       setHunterEntries(hj)
     } catch (e) {
@@ -429,14 +430,19 @@ function App(): ReactElement {
               { key: 'silkSpool', name: t('silkSpool'), percent: Math.floor(spoolFrags.length / 2), items: [] },
               { key: 'silkHearts', name: t('silkHearts'), percent: 3, items: ['Silk Heart 1', 'Silk Heart 2', 'Silk Heart 3'] },
               { key: 'misc', name: t('miscellaneous'), percent: 2, items: ['Sylphsong (EVAHEAL/BoundCrestUpgrader)', 'Everbloom (WhiteFlower)'] },
-              { key: 'crests', name: t('crests'), percent: 6, items: ['Architect (Toolmaster)', 'Beast (Warrior)', 'Reaper (Reaper)', 'Shaman (Spell)', 'Wanderer (Wanderer)', 'Witch (Witch)'] },
+              { key: 'crests', name: t('crests'), percent: 8, items: ['Architect (Toolmaster)', 'Beast (Warrior)', 'Reaper (Reaper)', 'Seafarer (Seafarer)', 'Seafarer Evolved (Seafarer_v2)', 'Shaman (Spell)', 'Wanderer (Wanderer)', 'Witch (Witch)'] },
               { key: 'skills', name: t('skills'), percent: 6, items: ['Cross Stitch (Parry)', 'Pale Nails (Silk Boss Needle)', 'Sharpdart (Silk Charge)', 'Silkspear (Silk Spear)', 'Rune Rage (Silk Bomb)', 'Thread Storm (Thread Sphere)'] },
               { key: 'craftingKit', name: t('craftingKitUpgrades'), percent: 4, items: ['Expansion 1', 'Expansion 2', 'Expansion 3', 'Expansion 4'] },
               { key: 'toolPouch', name: t('toolPouchUpgrades'), percent: 4, items: ['Expansion 1', 'Expansion 2', 'Expansion 3', 'Expansion 4'] },
               { key: 'abilities', name: t('abilities'), percent: 6, items: ['Clawline', 'Cling Grip', 'Needle Strike', 'Needolin', 'Silk Soar', 'Swift Step'] },
-              { key: 'tools', name: t('tools'), percent: 51, items: [] },
+              { key: 'tools', name: t('tools'), percent: 56, items: [] },
             ]
-            const hunterJournalCategory = { key: 'huntersJournal', name: t('huntersJournal'), percent: hunterEntries.filter(h => !h.optional).length, items: [] }
+            const hunterEntriesForAct = actFilter === 4
+              ? hunterEntries.filter(h => h.act === 4)
+              : actFilter === 0
+                ? hunterEntries
+                : hunterEntries.filter(h => h.act !== 4)
+            const hunterJournalCategory = { key: 'huntersJournal', name: t('huntersJournal'), percent: hunterEntriesForAct.filter(h => !h.optional).length, items: [] }
             const complete = (key: string) => {
               const filterByAct = (items: any[]) => {
                 if (actFilter === 0) return items
@@ -507,7 +513,7 @@ function App(): ReactElement {
                 return filteredLockets.length === 0 || filteredLockets.every(l => l.ok)
               }
               if (key === 'huntersJournal') {
-                return hunterEntries.length === 0 || hunterEntries.every(h => h.kills >= h.target)
+                return hunterEntriesForAct.length === 0 || hunterEntriesForAct.every(h => h.kills >= h.target)
               }
               return false
             }
@@ -613,7 +619,7 @@ function App(): ReactElement {
                 return { have: got, total: totalLockets }
               }
               if (key === 'huntersJournal') {
-                const requiredEntries = hunterEntries.filter(h => !h.optional)
+                const requiredEntries = hunterEntriesForAct.filter(h => !h.optional)
                 const have = requiredEntries.filter(h => h.kills >= h.target).length
                 const total = requiredEntries.length
                 return { have, total }
@@ -637,7 +643,7 @@ function App(): ReactElement {
               const hHave = silkHearts.filter(x => x.ok).length
               const miscTotal = 2
               const miscHave = miscItems.filter(x => x.ok).length
-              const crestTotal = 6
+              const crestTotal = 8
               const crestHave = crests.filter(x => x.ok).length
               const skillTotal = 6
               const skillHave = skills.filter(x => x.ok).length
@@ -689,7 +695,7 @@ function App(): ReactElement {
                 return memoryLockets.filter(l => (actFilter === 0 || l.act === actFilter) && (!hideFound ? true : !l.ok)).map((l, i) => ({ key: `locket-${i}`, name: l.name, ok: l.ok, link: l.link, act: l.act }))
               }
               if (key === 'huntersJournal') {
-                let list = hunterEntries
+                let list = hunterEntriesForAct
                 if (hunterFilter === 'found') list = list.filter(h => h.kills > 0)
                 else if (hunterFilter === 'notFound') list = list.filter(h => h.kills === 0)
                 else if (hunterFilter === 'incomplete') list = list.filter(h => h.kills > 0 && h.kills < h.target)
@@ -709,14 +715,14 @@ function App(): ReactElement {
               const def = categories.find(c => c.key === key)
               return (def?.items ?? []).map((n, i) => ({ key: `${key}-${i}`, name: n, ok: false }))
             }
-            const memoryLocketCategory = { key: 'memoryLockets', name: t('memoryLockets'), percent: 20, items: [] }
+            const memoryLocketCategory = { key: 'memoryLockets', name: t('memoryLockets'), percent: 23, items: [] }
             const selected = categories.find(c => c.key === selectedCategory) ?? (selectedCategory === 'huntersJournal' ? hunterJournalCategory : (selectedCategory === 'memoryLockets' ? memoryLocketCategory : null))
             return (
               <div className="overview-layout">
                 <div>
                   {(() => {
                     const completionPercentage = globalTotals.total > 0 ? Math.round((globalTotals.have / globalTotals.total) * 100) : 0
-                    const getActTotals = (act: 1 | 2 | 3) => {
+                    const getActTotals = (act: 1 | 2 | 3 | 4) => {
                       let itemsHave = 0, itemsTotal = 0
                       const actTools = tools.filter(t => {
                         const meta = TOOL_ITEMS.find(tm => tm.display === t.name)
@@ -772,6 +778,7 @@ function App(): ReactElement {
                     const act1 = getActTotals(1)
                     const act2 = getActTotals(2)
                     const act3 = getActTotals(3)
+                    const dlcTotals = getActTotals(4)
 
 
 
@@ -852,6 +859,12 @@ function App(): ReactElement {
                             </div>
                             <div style={{ fontSize: '12px', color: '#64748b' }}>{t('act3')}</div>
                           </div>
+                          <div style={{ flex: 1, textAlign: 'center' }}>
+                            <div style={{ fontSize: '16px', fontWeight: 'bold', color: dlcTotals.itemsHave === dlcTotals.itemsTotal ? '#2ecc71' : '#14b8a6' }}>
+                              {dlcTotals.itemsHave} / {dlcTotals.itemsTotal}
+                            </div>
+                            <div style={{ fontSize: '12px', color: '#64748b' }}>{t('dlcTab')}</div>
+                          </div>
                         </div>
                         <div style={{ width: '100%', height: '8px', background: '#1e293b', borderRadius: '4px', overflow: 'hidden' }}>
                           <div style={{ width: `${completionPercentage}%`, height: '100%', background: globalTotals.have === globalTotals.total ? '#2ecc71' : '#3b82f6', transition: 'width 0.3s ease' }} />
@@ -859,14 +872,15 @@ function App(): ReactElement {
                       </div>
                     )
                   })()}
-                  <div style={{ marginBottom: '16px', display: 'flex', justifyContent: 'center', gap: '8px' }}>
+                  <div style={{ marginBottom: '16px', display: 'flex', justifyContent: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     <button className={`btn small ${actFilter === 0 ? 'primary' : ''}`} onClick={() => setActFilter(0)}>{t('all')}</button>
                     <button className={`btn small ${actFilter === 1 ? 'primary' : ''}`} onClick={() => setActFilter(1)}>{t('act1')}</button>
                     <button className={`btn small ${actFilter === 2 ? 'primary' : ''}`} onClick={() => setActFilter(2)}>{t('act2')}</button>
                     <button className={`btn small ${actFilter === 3 ? 'primary' : ''}`} onClick={() => setActFilter(3)}>{t('act3')}</button>
+                    <button className={`btn small ${actFilter === 4 ? 'primary' : ''}`} onClick={() => setActFilter(4)}>{t('dlcTab')}</button>
                   </div>
                   <div className="placeholder-grid">
-                    {categories.map(c => (
+                    {categories.filter(c => actFilter === 0 || categoryProgress(c.key).total > 0).map(c => (
                       <div key={c.key} className="placeholder-card clickable" onClick={() => setSelectedCategory(c.key)}>
                         <div className="ph-title">
                           {c.name}
@@ -914,8 +928,9 @@ function App(): ReactElement {
                         {t('memoryLockets')}
                       </div>
                       {(() => {
-                        const locketsFound = memoryLockets.filter(l => l.ok).length;
-                        const locketsTotal = memoryLockets.length;
+                        const locketsForAct = actFilter === 0 ? memoryLockets : memoryLockets.filter(l => l.act === actFilter);
+                        const locketsFound = locketsForAct.filter(l => l.ok).length;
+                        const locketsTotal = locketsForAct.length;
                         const isDone = locketsFound === locketsTotal;
 
                         return (
@@ -936,10 +951,11 @@ function App(): ReactElement {
                         {hunterJournalCategory.name}
                       </div>
                       {(() => {
-                        const requiredEntries = hunterEntries.filter(h => !h.optional)
+                        const requiredEntries = hunterEntriesForAct.filter(h => !h.optional)
                         const killed = requiredEntries.filter(h => h.kills >= h.target).length
                         const found = requiredEntries.filter(h => h.kills > 0).length
                         const totalRequired = requiredEntries.length
+                        const journalMax = hunterEntriesForAct.length
                         const isDone = killed === totalRequired
 
                         return (
@@ -958,9 +974,9 @@ function App(): ReactElement {
                                     borderRadius: '4px',
                                     border: '1px solid rgba(148, 163, 184, 0.2)'
                                   }}
-                                  title={t('hjMaxTooltip')}
+                                  title={hunterEntriesForAct.some(h => h.optional) ? t('hjMaxTooltip') : t('hjMaxTooltipDlc')}
                                 >
-                                  {t('hjMaxLabel')}
+                                  ({journalMax} {t('hjMaxSuffix')})
                                 </span>
                               </div>
                               <div style={{ display: 'flex', gap: '16px', fontSize: '13px' }}>
@@ -985,7 +1001,7 @@ function App(): ReactElement {
                       {selected ? (
                         selected.key === 'huntersJournal' ? (
                           <span>
-                            {hunterEntries.filter(h => !h.optional).length} {t('total')}
+                            {hunterEntriesForAct.filter(h => !h.optional).length} {t('total')}
                             {' '}
                             <span
                               style={{
@@ -996,13 +1012,13 @@ function App(): ReactElement {
                                 border: '1px solid rgba(148, 163, 184, 0.2)',
                                 color: '#94a3b8'
                               }}
-                              title={t('hjMaxTooltip')}
+                              title={hunterEntriesForAct.some(h => h.optional) ? t('hjMaxTooltip') : t('hjMaxTooltipDlc')}
                             >
-                              {t('hjMaxLabel')}
+                              ({hunterEntriesForAct.length} {t('hjMaxSuffix')})
                             </span>
                           </span>
                         ) : (
-                          `${selected.percent} ${t('total')}`
+                          `${categoryProgress(selected.key).total} ${t('total')}`
                         )
                       ) : (
                         t('selectCategory')
@@ -1066,7 +1082,7 @@ function App(): ReactElement {
                         return (
                           <div key={it.key ?? `${selected?.key ?? 'none'}-${idx}`} className="item-row">
                             {typeof actVal !== 'undefined' ? (
-                              <span className={`act-badge act-${actVal ?? 0}`}>{t('actLabel')} {actVal ?? '?'}</span>
+                              <span className={`act-badge act-${actVal ?? 0}`}>{actVal === 4 ? t('dlc') : `${t('actLabel')} ${actVal ?? '?'}`}</span>
                             ) : (
                               <span className={`act-badge act-0`} style={{ visibility: 'hidden' }}>{t('actLabel')} 0</span>
                             )}

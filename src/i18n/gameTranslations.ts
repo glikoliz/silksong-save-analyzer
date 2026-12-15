@@ -88,6 +88,11 @@ export const gameTranslations: Record<'en' | 'ru', GameTranslations> = {
       'Wispfire Lantern': { name: 'Трутовый фонарь' },
       'Wreath of Purity': { name: 'Венец чистоты' },
       'Pin Badge': { name: 'Значок с булавкой' },
+      'Trextant': { name: 'Трекстант' },
+      'Salt Satchel': { name: 'Соляная сумка' },
+      'Linecaster': { name: 'Лескомёт' },
+      'Saltpillo': { name: 'Сольдушка' },
+      'Deep Pearl': { name: 'Глубинная жемчужина' },
     },
     nail: {
       'Needle upgrade 1': { name: 'Улучшение иглы 1' },
@@ -165,6 +170,8 @@ export const gameTranslations: Record<'en' | 'ru', GameTranslations> = {
       'Architect': { name: 'Архитектор' },
       'Witch': { name: 'Ведьма' },
       'Shaman': { name: 'Шаман' },
+      'Seafarer': { name: 'Мореплаватель' },
+      'Seafarer Evolved': { name: 'Мореплаватель (улучшенный)' },
     },
     skills: {
       'Silkspear': { name: 'Шёлковое копьё' },

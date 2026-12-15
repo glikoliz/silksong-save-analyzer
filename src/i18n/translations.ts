@@ -22,6 +22,8 @@ export interface Translations {
   act3: string
   all: string
   actLabel: string
+  dlc: string
+  dlcTab: string
 
 
   needleUpgrades: string
@@ -63,7 +65,8 @@ export interface Translations {
   hjTarget: string
   hjOptional: string
   hjMaxTooltip: string
-  hjMaxLabel: string
+  hjMaxTooltipDlc: string
+  hjMaxSuffix: string
   hjKilledCount: string
   hjFoundCount: string
 }
@@ -71,8 +74,8 @@ export interface Translations {
 export const translations: Record<string, Translations> = {
   en: {
 
-    title: 'Silksong 100% Analyzer',
-    subtitle: 'Upload your save file (user*.dat) from: %USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong',
+    title: 'Silksong 107% Analyzer',
+    subtitle: 'Upload your save file (user*.dat) from:\nWindows: %USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong\nLinux: ~/.config/unity3d/Team Cherry/Hollow Knight Silksong',
 
 
     dragAndDrop: 'Drag and drop',
@@ -93,6 +96,8 @@ export const translations: Record<string, Translations> = {
     act3: 'Act 3',
     all: 'All',
     actLabel: 'Act',
+    dlc: 'DLC',
+    dlcTab: 'Sea of Sorrow',
 
 
     needleUpgrades: 'Needle upgrades',
@@ -106,7 +111,7 @@ export const translations: Record<string, Translations> = {
     toolPouchUpgrades: 'Tool Pouch Upgrades',
     abilities: 'Abilities',
     memoryLockets: 'Memory Lockets',
-    notCountedIn100: '(Not counted in 100%)',
+    notCountedIn100: '(Not counted in 107%)',
     tools: 'Tools',
 
 
@@ -134,15 +139,16 @@ export const translations: Record<string, Translations> = {
     hjTarget: 'Target',
     hjOptional: 'Optional',
     hjMaxTooltip: '7 optional enemies that isn\'t required for achievement: Shakra, Garmond & Zaza, Summoned Saviour (Steel Soul mode only), Flintbeetle, Palestag, Lost Garmond, Lost Lace',
-    hjMaxLabel: '(237 max)',
+    hjMaxTooltipDlc: 'All Sea of Sorrow journal entries are required',
+    hjMaxSuffix: 'max',
     hjKilledCount: 'Killed',
     hjFoundCount: 'Found'
   },
 
   ru: {
 
-    title: 'Анализатор 100% Silksong',
-    subtitle: 'Загрузите файл сохранения (user*.dat) из: %USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong',
+    title: 'Анализатор 107% Silksong',
+    subtitle: 'Загрузите файл сохранения (user*.dat) из:\nWindows: %USERPROFILE%\\AppData\\LocalLow\\Team Cherry\\Hollow Knight Silksong\nLinux: ~/.config/unity3d/Team Cherry/Hollow Knight Silksong',
 
 
     dragAndDrop: 'Перетащите',
@@ -163,6 +169,8 @@ export const translations: Record<string, Translations> = {
     act3: 'Акт 3',
     all: 'Все',
     actLabel: 'Акт',
+    dlc: 'ДЛС',
+    dlcTab: 'Море Скорби',
 
 
     needleUpgrades: 'Улучшения иглы',
@@ -176,7 +184,7 @@ export const translations: Record<string, Translations> = {
     toolPouchUpgrades: 'Сумки для инструментов',
     abilities: 'Способности',
     memoryLockets: 'Медальоны на память',
-    notCountedIn100: '(Не учитывается в 100%)',
+    notCountedIn100: '(Не учитывается в 107%)',
     tools: 'Инструменты',
 
 
@@ -204,7 +212,8 @@ export const translations: Record<string, Translations> = {
     hjTarget: 'Цель',
     hjOptional: 'Необязательный',
     hjMaxTooltip: '7 необязательных врагов, которых можно пропустить: Шакра, Гармонд и Заза, Призванный Спаситель (эксклюзив стальной души), Кремнежук, Светлорожка, Пропащий Гармонд, Пропащая Лейс',
-    hjMaxLabel: '(237 макс)',
+    hjMaxTooltipDlc: 'Все записи журнала «Моря Скорби» обязательны',
+    hjMaxSuffix: 'макс',
     hjKilledCount: 'Убито',
     hjFoundCount: 'Найдено'
   }

@@ -30,6 +30,7 @@
   margin: 0;
   color: #9aa4b2;
   font-size: 14px;
+  white-space: pre-line;
 }
 
 .dropzone {
@@ -584,6 +585,10 @@ details[open] .chevron {
   background: #7c3aed;
 }
 
+.act-4 {
+  background: #14b8a6;
+}
+
 @media (min-width: 1440px) {
   .placeholder-grid {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -1047,6 +1052,11 @@ details[open] .chevron {
 
 .act-badge.act-3 {
   background-color: #7c3aed;
+  color: white;
+}
+
+.act-badge.act-4 {
+  background-color: #14b8a6;
   color: white;
 }
 

@@ -1,4 +1,4 @@
-export type ToolMapping = { display: string; ingame: string[]; link: string; whichAct?: 1 | 2 | 3 }
+export type ToolMapping = { display: string; ingame: string[]; link: string; whichAct?: 1 | 2 | 3 | 4 }
 
 export type SpoolEntry = {
   display: string
@@ -84,19 +84,26 @@ export const TOOL_MAPPING: ToolMapping[] = [
   { display: 'Wispfire Lantern', ingame: ['Wisp Lantern'], link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479156', whichAct: 2 },
   { display: 'Wreath of Purity', ingame: ['Maggot Charm'], link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479133', whichAct: 2 },
 
-  { display: 'Pin Badge', ingame: ['Pinstress Tool'], link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479466', whichAct: 3 }
+  { display: 'Pin Badge', ingame: ['Pinstress Tool'], link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479466', whichAct: 3 },
+
+  // Sea of Sorrow (DLC) tools
+  { display: 'Trextant', ingame: ['Treasure Tracker'], link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=1116220', whichAct: 4 },
+  { display: 'Salt Satchel', ingame: ['Salt Satchel'], link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=1116805', whichAct: 4 },
+  { display: 'Linecaster', ingame: ['Linecaster'], link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=1116872', whichAct: 4 },
+  { display: 'Saltpillo', ingame: ['Dustpilo'], link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=1116831', whichAct: 4 },
+  { display: 'Deep Pearl', ingame: ['Deep Pearl'], link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=1117086', whichAct: 4 }
 ]
 
 
 
-export type BaseEntry = { display: string; link: string; whichAct: 0 | 1 | 2 | 3 }
+export type BaseEntry = { display: string; link: string; whichAct: 0 | 1 | 2 | 3 | 4 }
 
 export class GameItem implements BaseEntry {
   display: string
   ingame: string[]
   link: string
-  whichAct: 0 | 1 | 2 | 3
-  constructor(params: { display: string; ingame?: string[]; link: string; whichAct?: 0 | 1 | 2 | 3 }) {
+  whichAct: 0 | 1 | 2 | 3 | 4
+  constructor(params: { display: string; ingame?: string[]; link: string; whichAct?: 0 | 1 | 2 | 3 | 4 }) {
     this.display = params.display
     this.ingame = params.ingame ?? []
     this.link = params.link
@@ -191,8 +198,9 @@ export const MISC_ITEMS: MiscEntry[] = [
 export type CrestEntry = {
   display: string;
   link: string;
-  whichAct: 1 | 2 | 3;
+  whichAct: 1 | 2 | 3 | 4;
   internalId: string;
+  flag?: string;
 }
 
 export const CRESTS: CrestEntry[] = [
@@ -201,7 +209,10 @@ export const CRESTS: CrestEntry[] = [
   { display: 'Beast', link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=478020', whichAct: 1, internalId: 'Warrior' },
   { display: 'Architect', link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=478745', whichAct: 2, internalId: 'Toolmaster' },
   { display: 'Witch', link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=478815', whichAct: 2, internalId: 'Witch' },
-  { display: 'Shaman', link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479384', whichAct: 3, internalId: 'Spell' }
+  { display: 'Shaman', link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479384', whichAct: 3, internalId: 'Spell' },
+  // Sea of Sorrow (DLC) crests
+  { display: 'Seafarer', link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=1116847', whichAct: 4, internalId: 'Seafarer', flag: 'upgradedSeafarerCrest' },
+  { display: 'Seafarer Evolved', link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=1116990', whichAct: 4, internalId: 'Seafarer_v2', flag: 'upgradedSeafarerCrest' }
 ];
 
 export type SkillEntry = {
@@ -258,7 +269,7 @@ export type MemoryLocketSource =
   | { type: 'flag'; flag: string }
   | { type: 'quest'; questName: string }
 
-export type MemoryLocketEntry = { display: string; link: string; whichAct: 1 | 2 | 3 } & MemoryLocketSource
+export type MemoryLocketEntry = { display: string; link: string; whichAct: 1 | 2 | 3 | 4 } & MemoryLocketSource
 
 export const MEMORY_LOCKETS: MemoryLocketEntry[] = [
   { display: 'Memory Locket 1', whichAct: 1, link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=478246', type: 'sceneBool', scene: 'Bone_18', flag: 'Collectable Item Pickup' },
@@ -280,5 +291,9 @@ export const MEMORY_LOCKETS: MemoryLocketEntry[] = [
   { display: 'Memory Locket 17', whichAct: 2, link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479017', type: 'sceneBool', scene: 'Slab_Cell_Quiet', flag: 'Collectable Item Pickup' },
   { display: 'Memory Locket 18', whichAct: 2, link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=478851', type: 'sceneBool', scene: 'Shadow_27', flag: 'Sack Corpse Pickup' },
   { display: 'Memory Locket 19', whichAct: 3, link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=478212', type: 'sceneBool', scene: 'Belltown', flag: 'Collectable Item Pickup' },
-  { display: 'Memory Locket 20', whichAct: 3, link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479196', type: 'sceneBool', scene: 'Bone_East_25', flag: 'Collectable Item Pickup' }
+  { display: 'Memory Locket 20', whichAct: 3, link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=479196', type: 'sceneBool', scene: 'Bone_East_25', flag: 'Collectable Item Pickup' },
+  // Sea of Sorrow (DLC) memory lockets
+  { display: 'Memory Locket 21', whichAct: 4, link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=1116222', type: 'flag', flag: 'PurchasedBayMemoryLocket' },
+  { display: 'Memory Locket 22', whichAct: 4, link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=1116835', type: 'sceneBool', scene: 'Bay_Fort_Sub', flag: 'BayFortMemoryLocket' },
+  { display: 'Memory Locket 23', whichAct: 4, link: 'https://mapgenie.io/hollow-knight-silksong/maps/pharloom?locationIds=1116959', type: 'quest', questName: 'Bay Linecaster' }
 ]
