@@ -67,7 +67,7 @@ export interface Translations {
   hjTarget: string
   hjOptional: string
   hjMaxTooltip: string
-  hjMaxTooltipDlc: string
+  hjNotRequired: string
   hjMaxSuffix: string
   hjKilledCount: string
   hjFoundCount: string
@@ -142,8 +142,8 @@ export const translations: Record<string, Translations> = {
     hjKills: 'Kills',
     hjTarget: 'Target',
     hjOptional: 'Optional',
-    hjMaxTooltip: '7 optional enemies that isn\'t required for achievement: Shakra, Garmond & Zaza, Summoned Saviour (Steel Soul mode only), Flintbeetle, Palestag, Lost Garmond, Lost Lace',
-    hjMaxTooltipDlc: 'All Sea of Sorrow journal entries are required',
+    hjMaxTooltip: '7 optional enemies and all Sea of Sorrow journal entries are not required for the achievement: Shakra, Garmond & Zaza, Summoned Saviour (Steel Soul mode only), Flintbeetle, Palestag, Lost Garmond, Lost Lace',
+    hjNotRequired: 'not required for achievement',
     hjMaxSuffix: 'max',
     hjKilledCount: 'Killed',
     hjFoundCount: 'Found'
@@ -217,8 +217,8 @@ export const translations: Record<string, Translations> = {
     hjKills: 'Убийств',
     hjTarget: 'Цель',
     hjOptional: 'Необязательный',
-    hjMaxTooltip: '7 необязательных врагов, которых можно пропустить: Шакра, Гармонд и Заза, Призванный Спаситель (эксклюзив стальной души), Кремнежук, Светлорожка, Пропащий Гармонд, Пропащая Лейс',
-    hjMaxTooltipDlc: 'Все записи журнала «Моря Скорби» обязательны',
+    hjMaxTooltip: '7 необязательных врагов и все записи журнала «Моря Скорби» не требуются для ачивки: Шакра, Гармонд и Заза, Призванный Спаситель (эксклюзив стальной души), Кремнежук, Светлорожка, Пропащий Гармонд, Пропащая Лейс',
+    hjNotRequired: 'не требуется для ачивки',
     hjMaxSuffix: 'макс',
     hjKilledCount: 'Убито',
     hjFoundCount: 'Найдено'

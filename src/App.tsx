@@ -456,7 +456,9 @@ function App(): ReactElement {
               : actFilter === 0
                 ? hunterEntries
                 : hunterEntries.filter(h => h.act !== 4)
-            const hunterJournalCategory = { key: 'huntersJournal', name: t('huntersJournal'), percent: hunterEntriesForAct.filter(h => !h.optional).length, items: [] }
+            const isDlcJournal = actFilter === 4
+            const journalRequiredEntries = isDlcJournal ? hunterEntriesForAct : hunterEntriesForAct.filter(h => !h.optional && h.act !== 4)
+            const hunterJournalCategory = { key: 'huntersJournal', name: t('huntersJournal'), percent: journalRequiredEntries.length, items: [] }
             const complete = (key: string) => {
               const filterByAct = (items: any[]) => {
                 if (actFilter === 0) return items
@@ -527,7 +529,7 @@ function App(): ReactElement {
                 return filteredLockets.length === 0 || filteredLockets.every(l => l.ok)
               }
               if (key === 'huntersJournal') {
-                return hunterEntriesForAct.length === 0 || hunterEntriesForAct.every(h => h.kills >= h.target)
+                return journalRequiredEntries.length === 0 || journalRequiredEntries.every(h => h.kills >= h.target)
               }
               return false
             }
@@ -633,7 +635,7 @@ function App(): ReactElement {
                 return { have: got, total: totalLockets }
               }
               if (key === 'huntersJournal') {
-                const requiredEntries = hunterEntriesForAct.filter(h => !h.optional)
+                const requiredEntries = journalRequiredEntries
                 const have = requiredEntries.filter(h => h.kills >= h.target).length
                 const total = requiredEntries.length
                 return { have, total }
@@ -983,7 +985,7 @@ function App(): ReactElement {
                         {hunterJournalCategory.name}
                       </div>
                       {(() => {
-                        const requiredEntries = hunterEntriesForAct.filter(h => !h.optional)
+                        const requiredEntries = journalRequiredEntries
                         const killed = requiredEntries.filter(h => h.kills >= h.target).length
                         const found = requiredEntries.filter(h => h.kills > 0).length
                         const totalRequired = requiredEntries.length
@@ -1006,9 +1008,9 @@ function App(): ReactElement {
                                     borderRadius: '4px',
                                     border: '1px solid rgba(148, 163, 184, 0.2)'
                                   }}
-                                  title={hunterEntriesForAct.some(h => h.optional) ? t('hjMaxTooltip') : t('hjMaxTooltipDlc')}
+                                  title={isDlcJournal ? t('hjNotRequired') : t('hjMaxTooltip')}
                                 >
-                                  ({journalMax} {t('hjMaxSuffix')})
+                                  {isDlcJournal ? t('hjNotRequired') : `(${journalMax} ${t('hjMaxSuffix')})`}
                                 </span>
                               </div>
                               <div style={{ display: 'flex', gap: '16px', fontSize: '13px' }}>
@@ -1033,7 +1035,7 @@ function App(): ReactElement {
                       {selected ? (
                         selected.key === 'huntersJournal' ? (
                           <span>
-                            {hunterEntriesForAct.filter(h => !h.optional).length} {t('total')}
+                            {journalRequiredEntries.length} {t('total')}
                             {' '}
                             <span
                               style={{
@@ -1044,9 +1046,9 @@ function App(): ReactElement {
                                 border: '1px solid rgba(148, 163, 184, 0.2)',
                                 color: '#94a3b8'
                               }}
-                              title={hunterEntriesForAct.some(h => h.optional) ? t('hjMaxTooltip') : t('hjMaxTooltipDlc')}
+                              title={isDlcJournal ? t('hjNotRequired') : t('hjMaxTooltip')}
                             >
-                              ({hunterEntriesForAct.length} {t('hjMaxSuffix')})
+                              {isDlcJournal ? t('hjNotRequired') : `(${hunterEntriesForAct.length} ${t('hjMaxSuffix')})`}
                             </span>
                           </span>
                         ) : (
