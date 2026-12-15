@@ -339,6 +339,18 @@ function App(): ReactElement {
 
   const triggerBrowse = useCallback(() => { fileInputRef.current?.click() }, [])
 
+  const loadDemo = useCallback(async (file: string) => {
+    try {
+      setFileError(null)
+      const res = await fetch(`./demo/${file}`)
+      if (!res.ok) throw new Error(String(res.status))
+      const blob = await res.blob()
+      onFileChosen(new File([blob], file, { type: 'application/octet-stream' }))
+    } catch {
+      setFileError(t('demoError'))
+    }
+  }, [onFileChosen, t])
+
   function getMissingItems() {
     const links: string[] = [];
     const inAct = (act?: number) => actFilter === 0 || act === actFilter;
@@ -414,6 +426,12 @@ function App(): ReactElement {
           <div className="dropzone-icon" aria-hidden>⬇️</div>
           <div className="dropzone-text">
             <span>{t('dropText')}</span> <button className="linklike" onClick={triggerBrowse}>{t('browse')}</button>
+          </div>
+          <div className="dropzone-demo">
+            <span>{t('demoHint')}</span>{' '}
+            <button className="linklike" onClick={() => void loadDemo('dlc-107.dat')}>{t('demoFull')}</button>
+            <span className="dropzone-demo-sep">·</span>
+            <button className="linklike" onClick={() => void loadDemo('early-game.dat')}>{t('demoEarly')}</button>
           </div>
           {fileError && (
             <div style={{

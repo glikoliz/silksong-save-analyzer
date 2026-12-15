@@ -8,6 +8,10 @@ export interface Translations {
   browse: string
   processing: string
   fileError: string
+  demoHint: string
+  demoFull: string
+  demoEarly: string
+  demoError: string
   dropAria: string
   dropText: string
 
@@ -84,6 +88,10 @@ export const translations: Record<string, Translations> = {
     browse: 'browse',
     processing: 'Processing...',
     fileError: 'Please select a .dat file',
+    demoHint: 'No save file at hand? Try a sample:',
+    demoFull: 'Sea of Sorrow 107%',
+    demoEarly: 'Speedrun file',
+    demoError: 'Could not load the sample save',
     dropAria: 'Drag and drop a .dat file here',
     dropText: 'Drag and drop a user.dat file here or',
 
@@ -159,6 +167,10 @@ export const translations: Record<string, Translations> = {
     browse: 'выберите файл',
     processing: 'Обработка...',
     fileError: 'Пожалуйста, выберите .dat файл',
+    demoHint: 'Нет файла сохранения под рукой? Попробуйте пример:',
+    demoFull: 'Море Скорби 107%',
+    demoEarly: 'начало игры',
+    demoError: 'Не удалось загрузить тестовое сохранение',
     dropAria: 'Перетащите .dat файл сюда',
     dropText: 'Перетащите сюда файл user.dat или',
 

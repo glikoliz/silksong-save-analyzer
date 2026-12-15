@@ -100,6 +100,21 @@
   color: #7b8794;
 }
 
+.dropzone-demo {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #7b8794;
+}
+
+.dropzone-demo .linklike {
+  color: #9cabff;
+}
+
+.dropzone-demo-sep {
+  margin: 0 6px;
+  color: #3a3f47;
+}
+
 .file-info {
   display: flex;
   min-height: 64px;
