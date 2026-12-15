@@ -21,7 +21,7 @@
 
 .title {
   margin: 0;
-  font-size: 24px;
+  font-size: 32px;
   font-weight: 700;
   letter-spacing: 0.3px;
 }
@@ -215,7 +215,7 @@
 
 @media (max-width: 640px) {
   .title {
-    font-size: 22px;
+    font-size: 26px;
   }
 
   .subtitle {
